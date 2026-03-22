@@ -1,0 +1,202 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+.glow {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(255, 180, 50, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+}
+
+.weekLabel {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #a08050;
+  font-family: monospace;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #f5e6c8 0%, #d4a843 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #6b6560;
+  font-size: 14px;
+  margin: 0 0 48px;
+  letter-spacing: 0.05em;
+}
+
+.emojiRow {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 48px;
+  min-height: 100px;
+  align-items: center;
+}
+
+.emojiCard {
+  width: 100px;
+  height: 100px;
+  background: #1a1914;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  opacity: 0.3;
+  transform: translateY(0) scale(1);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.emojiCardRevealed {
+  background: linear-gradient(145deg, #1e1c18, #2a2720);
+  border-color: rgba(212, 168, 67, 0.4);
+  opacity: 1;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 32px rgba(212, 168, 67, 0.15), 0 0 0 1px rgba(212, 168, 67, 0.1);
+}
+
+.revealButton {
+  background: linear-gradient(135deg, #d4a843, #a07830);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0e0e12;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 16px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(212, 168, 67, 0.3);
+}
+
+.revealButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(212, 168, 67, 0.4);
+}
+
+.bottom {
+  margin-bottom: 32px;
+}
+
+.tagLabel {
+  font-size: 13px;
+  color: #6b6560;
+  margin-bottom: 8px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.tag {
+  background: rgba(212, 168, 67, 0.1);
+  border: 1px solid rgba(212, 168, 67, 0.25);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #d4a843;
+  font-family: monospace;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btnDark {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  color: #f0ede8;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s;
+}
+
+.btnDark:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btnOutline {
+  background: transparent;
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  color: #d4a843;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btnOutline:hover {
+  border-color: rgba(212, 168, 67, 0.6);
+  background: rgba(212, 168, 67, 0.05);
+}
+
+.footer {
+  margin-top: 64px;
+  font-size: 12px;
+  color: #3a3830;
+  letter-spacing: 0.1em;
+}
